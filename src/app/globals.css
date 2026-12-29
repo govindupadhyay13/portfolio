@@ -1,26 +1,121 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-bg: #080D0B;
+  --color-surface: #111A16;
+  --color-surface-raised: #18231E;
+  --color-border: rgba(243, 245, 241, 0.12);
+  --color-text: #F3F5F1;
+  --color-muted: #A7B2AB;
+  --color-lime: #C7F36B;
+  --color-achievement: #C99B36;
+  --color-project: #61B8A8;
+  --color-research: #8A7AD8;
+  --color-leadership: #6AA3D8;
+  --color-prologue: #D5DDD8;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-obsidian: var(--color-bg);
+  --color-turf: var(--color-surface);
+  --color-turf-raised: var(--color-surface-raised);
+  --color-chalk: var(--color-text);
+  --color-slate-muted: var(--color-muted);
+  --color-lime-accent: var(--color-lime);
+  --color-achievement: var(--color-achievement);
+  --color-project: var(--color-project);
+  --color-research: var(--color-research);
+  --color-leadership: var(--color-leadership);
+
+  --font-display: var(--font-barlow-condensed), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
+[data-reduced-motion="true"] {
+  scroll-behavior: auto;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  line-height: 1.6;
+}
+
+/* Stadium floodlight ambient background */
+.stadium-atmosphere {
+  background-image:
+    radial-gradient(ellipse 70% 45% at 50% -10%, rgba(199, 243, 107, 0.12), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 15% 20%, rgba(97, 184, 168, 0.06), transparent 65%),
+    radial-gradient(ellipse 60% 40% at 85% 60%, rgba(138, 122, 216, 0.05), transparent 65%);
+}
+
+/* Subtle turf mowing stripe pattern */
+.pitch-stripes {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.015) 0px,
+    rgba(255, 255, 255, 0.015) 48px,
+    transparent 48px,
+    transparent 96px
+  );
+}
+
+/* Subtle film grain overlay */
+.stadium-grain {
+  background-image: radial-gradient(rgba(243, 245, 241, 0.06) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Dembele-inspired photographic texture masked inside oversized typography */
+.name-texture-mask {
+  background-image:
+    linear-gradient(180deg, rgba(199, 243, 107, 0.28) 0%, rgba(243, 245, 241, 0.92) 42%, rgba(17, 26, 22, 0.95) 100%),
+    url("/images/stadium-reveal.jpg");
+  background-size: cover;
+  background-position: center 45%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(243, 245, 241, 0.22);
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 3px;
+}
+
+/* Reduced motion utility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
 }
